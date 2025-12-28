@@ -1,26 +1,257 @@
 @import "tailwindcss";
 
+/* ============================================
+   PASTEL NEO-BRUTALISM DESIGN SYSTEM
+   ============================================ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Pastel Color Palette */
+  --pastel-pink: #FFB7B2;
+  --pastel-mint: #B5EAD7;
+  --pastel-sage: #E2F0CB;
+  --pastel-periwinkle: #C7CEEA;
+  --pastel-lavender: #DCD3FF;
+  --pastel-peach: #FFDAC1;
+  --pastel-yellow: #FFF5BA;
+  --pastel-cream: #FFFEF0;
+  
+  /* Semantic Colors */
+  --background: #FFFEF0;
+  --foreground: #1a1a1a;
+  --card-bg: #ffffff;
+  --border-color: #1a1a1a;
+  
+  /* Brutalist Properties */
+  --border-width: 3px;
+  --shadow-offset: 4px;
+  --radius: 12px;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: var(--card-bg);
+  --color-border: var(--border-color);
+  
+  /* Pastel Colors */
+  --color-pastel-pink: var(--pastel-pink);
+  --color-pastel-mint: var(--pastel-mint);
+  --color-pastel-sage: var(--pastel-sage);
+  --color-pastel-periwinkle: var(--pastel-periwinkle);
+  --color-pastel-lavender: var(--pastel-lavender);
+  --color-pastel-peach: var(--pastel-peach);
+  --color-pastel-yellow: var(--pastel-yellow);
+  --color-pastel-cream: var(--pastel-cream);
+  
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+/* ============================================
+   BRUTALIST COMPONENTS
+   ============================================ */
+
+/* Brutalist Card */
+.brutal-card {
+  background: var(--card-bg);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--border-color);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.brutal-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: calc(var(--shadow-offset) + 2px) calc(var(--shadow-offset) + 2px) 0 var(--border-color);
+}
+
+/* Brutalist Button */
+.brutal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--border-color);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  cursor: pointer;
+}
+
+.brutal-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: calc(var(--shadow-offset) + 2px) calc(var(--shadow-offset) + 2px) 0 var(--border-color);
+}
+
+.brutal-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--border-color);
+}
+
+/* Button Variants */
+.brutal-btn-primary {
+  background: var(--pastel-mint);
+  color: var(--foreground);
+}
+
+.brutal-btn-secondary {
+  background: var(--pastel-periwinkle);
+  color: var(--foreground);
+}
+
+.brutal-btn-danger {
+  background: var(--pastel-pink);
+  color: var(--foreground);
+}
+
+.brutal-btn-warning {
+  background: var(--pastel-yellow);
+  color: var(--foreground);
+}
+
+/* Brutalist Input */
+.brutal-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius);
+  background: white;
+  font-size: 1rem;
+  transition: box-shadow 0.15s ease;
+}
+
+.brutal-input:focus {
+  outline: none;
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--border-color);
+}
+
+/* Brutalist Badge */
+.brutal-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 2px solid var(--border-color);
+  border-radius: 9999px;
+}
+
+/* ============================================
+   BENTO GRID LAYOUT
+   ============================================ */
+
+.bento-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+@media (min-width: 640px) {
+  .bento-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .bento-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.bento-item {
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.bento-item-large {
+  grid-column: span 2;
+}
+
+/* ============================================
+   STATUS COLORS
+   ============================================ */
+
+.status-pending {
+  background: var(--pastel-yellow);
+}
+
+.status-confirmed {
+  background: var(--pastel-periwinkle);
+}
+
+.status-in-queue {
+  background: var(--pastel-peach);
+}
+
+.status-in-progress {
+  background: var(--pastel-mint);
+}
+
+.status-completed {
+  background: var(--pastel-sage);
+}
+
+.status-cancelled {
+  background: var(--pastel-pink);
+}
+
+/* ============================================
+   QUEUE DISPLAY
+   ============================================ */
+
+.queue-number {
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.queue-card {
+  background: var(--pastel-mint);
+  padding: 2rem;
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius);
+  box-shadow: 6px 6px 0 var(--border-color);
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 2s ease-in-out infinite;
+}
+
+@keyframes bounce-gentle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-bounce-gentle {
+  animation: bounce-gentle 1s ease-in-out infinite;
 }
